@@ -31,6 +31,4 @@ python3 scripts/repro_tables.py <folder with the *_aggregated_configuration_data
 
 Raw captures (NetLog, TLS key logs) contain session keys and client IP addresses and are never committed. The research group's aggregated files are not committed until the group confirms they may be shared. `.gitignore` blocks both.
 
-## License
 
-Not yet chosen.
