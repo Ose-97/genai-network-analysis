@@ -1,6 +1,9 @@
 # Generative AI for Scaling and Automating Network Data Analysis
 
-CS 396 senior project, Calvin University (2026–27). Student: Osemudianmen Aisuodionoe-Shadrach. Advisor: Prof. Rocky Chang. Collaborator: Ben Kosters.
+CS 396 senior project, Calvin University (2026–27)
+Student: Osemudianmen Aisuodionoe-Shadrach
+Advisor: Prof. Rocky Chang
+Collaborator: Ben Kosters
 
 The project asks whether generative AI can reproduce and scale the FLETCH analysis of Ookla speed tests (throughput over short time bins, compared under six models) in a way researchers can trust.
 
