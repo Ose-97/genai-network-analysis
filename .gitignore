@@ -1,0 +1,17 @@
+# Raw captures and secrets: never commit
+*.log
+sslkeylog*
+netlog*.json
+*.pcap
+*.pcapng
+cpu_metrics_*.json
+speedtest_result.*
+# Group data not cleared for sharing
+strict_interval_data/
+*_aggregated_*data.csv
+*_aggregated_*data.xlsx
+0-aggregated_core_data.*
+# Python / OS
+.venv/
+__pycache__/
+.DS_Store

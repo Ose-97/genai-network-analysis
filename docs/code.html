@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code · Generative AI for Network Data Analysis</title><meta name="description" content="Repositories, scripts and data policy for the project.">
+<link rel="stylesheet" href="assets/style.css"></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="in"><a class="brand" href="index.html">Generative AI for Network Data Analysis</a><nav aria-label="Main"><ul><li><a href="index.html">Vision</a></li><li><a href="team.html">Team</a></li><li><a href="code.html" aria-current="page">Code</a></li><li><a href="report.html">Report</a></li><li><a href="materials.html">Materials</a></li><li><a href="https://computing.calvin.edu/">Calvin Computer Science ↗</a></li></ul></nav></div></header>
+<main id="main">
+
+<p class="eyebrow">Code</p><h1>Code and repositories</h1>
+<p class="lede">All project work lives in public repositories so that advisors and future students can follow it.</p>
+<div class="cards">
+<div class="card"><h3>This project’s repository</h3><p>Scripts, findings, the AI-use log and this website.</p><p><a href="https://github.com/Ose-97/genai-network-analysis">Ose-97/genai-network-analysis</a></p></div>
+<div class="card"><h3>Working fork of the analysis code</h3><p>My fork of the FLETCH capture and analysis code; work happens on short-lived branches such as <code>bin-size-sweep</code>.</p><p><a href="https://github.com/Ose-97/speed-test-analysis">Ose-97/speed-test-analysis</a></p></div>
+<div class="card"><h3>Upstream analysis code</h3><p>Ben Kosters’s original capture tool, NetLog filter and analysis scripts.</p><p><a href="https://github.com/benKosters/speed-test-analysis">benKosters/speed-test-analysis</a></p></div>
+</div>
+
+<h2>What is in this project’s repository</h2>
+<table><thead><tr><th>Folder</th><th>Contents</th></tr></thead><tbody>
+<tr><td><code>scripts/</code></td><td><code>repro_tables.py</code> rebuilds Tables 2–4 of the paper from the aggregated files and runs the bin-size comparison across servers.</td></tr>
+<tr><td><code>findings/</code></td><td>Result tables (paper vs. my values, bin-size comparison) and notes on each finding.</td></tr>
+<tr><td><code>ai-log/</code></td><td>A dated record of everything an AI assistant produced, and how I checked it.</td></tr>
+<tr><td><code>docs/</code></td><td>This website.</td></tr>
+</tbody></table>
+
+<h2>Running the reproduction script</h2>
+<pre>pip install numpy pandas
+python3 scripts/repro_tables.py &lt;folder with the *_aggregated_configuration_data.csv files&gt; [output folder]</pre>
+<p>The script needs the research group’s aggregated files, which are not included in the repository (see below).</p>
+
+<h2>What is deliberately not in the repository</h2>
+<div class="note">Raw captures (NetLog and TLS key logs) contain session keys and client IP addresses, so they stay off GitHub. The research group’s aggregated data files are also kept out until the group says they may be shared.</div>
+
+</main>
+<footer class="site"><div class="in"><span>CS 396 senior project · Calvin University Department of Computer Science · 2026–27</span><span><a href="https://github.com/Ose-97/genai-network-analysis">Project repository</a> · <a href="https://computing.calvin.edu/">computing.calvin.edu</a></span></div></footer>
+</body></html>

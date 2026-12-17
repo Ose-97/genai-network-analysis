@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vision · Generative AI for Network Data Analysis</title><meta name="description" content="Vision and summary of a CS 396 senior project on using generative AI to analyze internet speed test data.">
+<link rel="stylesheet" href="assets/style.css"></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="in"><a class="brand" href="index.html">Generative AI for Network Data Analysis</a><nav aria-label="Main"><ul><li><a href="index.html" aria-current="page">Vision</a></li><li><a href="team.html">Team</a></li><li><a href="code.html">Code</a></li><li><a href="report.html">Report</a></li><li><a href="materials.html">Materials</a></li><li><a href="https://computing.calvin.edu/">Calvin Computer Science ↗</a></li></ul></nav></div></header>
+<main id="main">
+
+<section class="hero"><p class="eyebrow">CS 396 senior project · Calvin University</p>
+<h1>Generative AI for Scaling and Automating Network Data Analysis: An Empirical Study</h1>
+<p class="lede">Can generative AI check the internet speed tests that many people rely on, and can researchers trust what it finds?</p>
+<p class="byline">Osemudianmen Aisuodionoe-Shadrach · Advisor: Prof. Rocky Chang · With Ben Kosters</p>
+<p><a class="btn" href="report.html">Read the report</a><a class="btn alt" href="code.html">See the code</a></p></section>
+
+<h2>Vision</h2>
+<div class="narrow">
+<p>Speed tests like Ookla’s Speedtest are used as evidence in deciding where broadband funding goes, but Ookla does not publish how it calculates its numbers. If the numbers are wrong, help can go to the wrong places. Researchers built a tool, FLETCH, that records what the browser does during a speed test and checks how far the reported number can be trusted. That analysis is done largely by hand, so few tests get checked. This project asks one question: can generative AI do this analysis at scale, in a way researchers can trust?</p>
+<p>The AI’s job is staged. First it writes and runs analysis scripts under my direction, and I check its results against my manual analysis. The harder goal is an AI that notices odd results and investigates them itself, for example a test whose upload readings exceed the link speed. In both stages I stay in charge: the AI proposes, and I verify. I will also report where the approach fails or cannot be trusted.</p>
+<p>FLETCH merges a test’s network events into one timeline, computes throughput in short time bins, and compares six ways of calculating it. A measurement counts as reliable when those models agree. My plan is to reproduce the published analysis myself, then give an AI the raw data and the paper, ask it to write its own scripts and produce the same tables, and compare its numbers to the paper’s, growing the data from one test to the full nine-server set. Prof. Rocky Chang leads the FLETCH research; Ben Kosters built the capture tool and analysis code I am using.</p>
+</div>
+
+<h2>Where the project stands</h2>
+<p>As of December 2026, the baseline analysis is in place and the AI work comes next.</p>
+<div class="cards">
+<div class="card"><div class="stat">144 / 144</div><p><strong>Paper values reproduced.</strong> Tables 2, 3 and 4 of the FLETCH paper, rebuilt from the research group’s aggregated files, match the published numbers.</p></div>
+<div class="card"><div class="stat">64 / 72</div><p><strong>Match with my own run.</strong> I ran the pipeline myself on one test. 64 of 72 values agree with the group’s results; the 8 that differ all involve the outlier filter, and I am looking into why.</p></div>
+<div class="card"><div class="stat">6 sizes</div><p><strong>Bin-size study.</strong> I compared time-bin sizes from 1 to 100 ms across all nine servers. Download results settle early; upload results settle much more slowly.</p></div>
+</div>
+
+<figure><img src="assets/bin_size_spread.png" alt="Line chart of the median spread between models, as a percent of bulk throughput, by bin size. Download falls from about 9.5 percent at 1 millisecond to about 1 percent at 50 and 100 milliseconds. Upload falls from about 76 percent at 1 millisecond to about 9 percent at 100 milliseconds.">
+<figcaption>Median spread between the three all-data models (highest minus lowest, as a share of bulk throughput) across nine servers, by bin size. Computed from the research group’s aggregated files; this is my own measure, not one reported in the paper.</figcaption></figure>
+
+<div class="note"><strong>Next:</strong> define what counts as the best bin size, find the cause of the outlier-filter differences, and run the first AI replication of the paper’s tables. See the <a href="report.html">report</a> for the full plan and its ethical considerations.</div>
+
+</main>
+<footer class="site"><div class="in"><span>CS 396 senior project · Calvin University Department of Computer Science · 2026–27</span><span><a href="https://github.com/Ose-97/genai-network-analysis">Project repository</a> · <a href="https://computing.calvin.edu/">computing.calvin.edu</a></span></div></footer>
+</body></html>
