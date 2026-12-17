@@ -39,3 +39,8 @@ pre{background:#f1efe9;padding:14px 16px;border-radius:8px;overflow:auto}
 footer.site{border-top:1px solid var(--line);background:#fff}
 footer.site .in{max-width:1000px;margin:0 auto;padding:22px 24px;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 @media (max-width:560px){main{padding-top:32px}}
+
+.person{display:block}
+.person h3{margin-top:0}
+.photo{width:128px;height:128px;margin-bottom:14px;display:block;border-radius:50%;object-fit:cover;object-position:center 25%;flex:none;border:2px solid var(--line);background:#eee}
+
